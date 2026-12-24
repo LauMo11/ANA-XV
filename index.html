@@ -123,6 +123,10 @@ footer .gl{font-size:28px}
    <div id="rnames"></div>
    <p class="msg" id="rmsg"></p>
    <button class="btn" id="rsend" type="button">Confirmar asistencia</button>
+   <div id="rprev" hidden style="margin-top:16px;border:2px dashed var(--pink);border-radius:8px;padding:14px;background:#1a0a1f">
+    <p style="margin:0 0 8px;font-weight:800;color:var(--pink);font-size:14px">Las confirmaciones ya cerraron y este mensaje no se envía a nadie. Así se veía la confirmación que llegaba por WhatsApp:</p>
+    <p id="rprevt" style="margin:0;white-space:pre-wrap;font-size:14px;line-height:1.5;color:#fff"></p>
+   </div>
   </div>
  </section>
 </main>
@@ -136,7 +140,7 @@ const CFG = {
   hora: "6:00 p. m.",
   lugar: "Salón de eventos El Faro",
   dress: "Tu mejor black outfit",
-  whatsapp: "573215679551"   // número con indicativo, sin +
+  whatsapp: ""   // confirmaciones cerradas: ya no se envía nada
 };
 document.querySelectorAll('.gl').forEach(e=>{const t=e.textContent;e.textContent='';const o=document.createElement('span');o.className='o';o.setAttribute('aria-hidden','true');o.textContent=t;const f=document.createElement('span');f.className='f';f.textContent=t;e.append(o,f)});
 const $ = id => document.getElementById(id);
@@ -166,7 +170,7 @@ $('rsend').onclick=()=>{
  const n=todos.length;
  const t='Hola 💖 confirmo con mucho gusto mi asistencia a los XV años de '+CFG.nombre+'. Gracias por la invitación, será una noche inolvidable ✨\n\n📅 '+CFG.fechaTexto+', '+CFG.hora+'\n📍 '+CFG.lugar+'\n\n🎉 Confirma: '+yo+'\n'+(n===1?'Asistiré':'Asistiremos '+n+' personas')+(n===1?'':':\n'+todos.map((x,i)=>(i+1)+'. '+x).join('\n'))+'\n\nNos vemos pronto 🖤';
  $('rmsg').textContent='';
- window.open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(t),'_blank','noopener');
+ const pv=$('rprev');pv.hidden=false;$('rprevt').textContent=t;pv.scrollIntoView({behavior:'smooth',block:'nearest'});
 };
 // Música al abrir la invitación
 (function(){
